@@ -3,6 +3,7 @@ package net.lab1024.sa.base.module.support.apiencrypt.advice;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import net.lab1024.sa.base.common.exception.BusinessException;
 import net.lab1024.sa.base.common.util.SmartStringUtil;
 import net.lab1024.sa.base.module.support.apiencrypt.annotation.ApiDecrypt;
 import net.lab1024.sa.base.module.support.apiencrypt.domain.ApiEncryptForm;
@@ -55,9 +56,11 @@ public class DecryptRequestAdvice extends RequestBodyAdviceAdapter {
             }
             String decrypt = apiEncryptService.decrypt(apiEncryptForm.getEncryptData());
             return new DecryptHttpInputMessage(inputMessage.getHeaders(), IOUtils.toInputStream(decrypt, ENCODING));
+        } catch (BusinessException e) {
+            throw e;
         } catch (Exception e) {
-            log.error("", e);
-            return inputMessage;
+            log.error("请求体解密失败", e);
+            throw new BusinessException("请求体解密失败", e);
         }
     }
 

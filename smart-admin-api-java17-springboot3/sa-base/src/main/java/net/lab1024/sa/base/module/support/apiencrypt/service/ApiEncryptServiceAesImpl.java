@@ -4,7 +4,7 @@ import cn.hutool.crypto.symmetric.AES;
 import cn.hutool.crypto.symmetric.SM4;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
-import net.lab1024.sa.base.common.constant.StringConst;
+import net.lab1024.sa.base.common.exception.BusinessException;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.springframework.stereotype.Service;
 
@@ -46,8 +46,8 @@ public class ApiEncryptServiceAesImpl implements ApiEncryptService {
 
 
         } catch (Exception e) {
-            log.error(e.getMessage(), e);
-            return StringConst.EMPTY;
+            log.error("接口数据AES加密失败", e);
+            throw new BusinessException("接口数据加密失败", e);
         }
     }
 
@@ -63,8 +63,8 @@ public class ApiEncryptServiceAesImpl implements ApiEncryptService {
             return new String(decryptedBytes, CHARSET);
 
         } catch (Exception e) {
-            log.error(e.getMessage(), e);
-            return StringConst.EMPTY;
+            log.error("接口数据AES解密失败", e);
+            throw new BusinessException("接口数据解密失败", e);
         }
     }
 

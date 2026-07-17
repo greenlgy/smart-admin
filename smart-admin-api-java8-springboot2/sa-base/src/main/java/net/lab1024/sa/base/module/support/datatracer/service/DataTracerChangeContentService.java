@@ -295,7 +295,7 @@ public class DataTracerChangeContentService {
             Method get = pd.getReadMethod();
             fieldValue = get.invoke(object);
         } catch (Exception e) {
-            log.error("bean operate log: reflect field value error " + field.getName());
+            log.error("bean operate log: reflect field value error " + field.getName(), e);
             return null;
         }
         if (fieldValue == null) {
