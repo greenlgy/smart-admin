@@ -1,14 +1,11 @@
 package net.lab1024.sa.base.module.support.apiencrypt.service;
 
 import cn.hutool.crypto.symmetric.AES;
-import cn.hutool.crypto.symmetric.SM4;
-import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import net.lab1024.sa.base.common.constant.StringConst;
+import net.lab1024.sa.base.common.util.SmartHexUtil;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
-import org.springframework.stereotype.Service;
 
-import java.io.UnsupportedEncodingException;
 import java.security.Security;
 import java.util.Base64;
 
@@ -41,7 +38,7 @@ public class ApiEncryptServiceAesImpl implements ApiEncryptService {
     public String encrypt(String data) {
         try {
             //  AES 加密 并转为 base64
-            AES aes = new AES(hexToBytes(stringToHex(AES_KEY)));
+            AES aes = new AES(SmartHexUtil.hexToBytes(SmartHexUtil.stringToHex(AES_KEY)));
             return aes.encryptBase64(data);
 
 
@@ -58,7 +55,7 @@ public class ApiEncryptServiceAesImpl implements ApiEncryptService {
             byte[] base64Decode = Base64.getDecoder().decode(data);
 
             // 第二步： AES 解密
-            AES aes = new AES(hexToBytes(stringToHex(AES_KEY)));
+            AES aes = new AES(SmartHexUtil.hexToBytes(SmartHexUtil.stringToHex(AES_KEY)));
             byte[] decryptedBytes = aes.decrypt(base64Decode);
             return new String(decryptedBytes, CHARSET);
 
@@ -66,49 +63,6 @@ public class ApiEncryptServiceAesImpl implements ApiEncryptService {
             log.error(e.getMessage(), e);
             return StringConst.EMPTY;
         }
-    }
-
-    /**
-     * 16 进制串转字节数组
-     *
-     * @param hex 16进制字符串
-     * @return byte数组
-     */
-    public static byte[] hexToBytes(String hex) {
-        int length = hex.length();
-        byte[] result;
-        if (length % 2 == 1) {
-            length++;
-            result = new byte[(length / 2)];
-            hex = "0" + hex;
-        } else {
-            result = new byte[(length / 2)];
-        }
-        int j = 0;
-        for (int i = 0; i < length; i += 2) {
-            result[j] = hexToByte(hex.substring(i, i + 2));
-            j++;
-        }
-        return result;
-    }
-
-    public static String stringToHex(String input) {
-        char[] chars = input.toCharArray();
-        StringBuilder hex = new StringBuilder();
-        for (char c : chars) {
-            hex.append(Integer.toHexString((int) c));
-        }
-        return hex.toString();
-    }
-
-    /**
-     * 16 进制字符转字节
-     *
-     * @param hex 16进制字符 0x00到0xFF
-     * @return byte
-     */
-    private static byte hexToByte(String hex) {
-        return (byte) Integer.parseInt(hex, 16);
     }
 
 }
