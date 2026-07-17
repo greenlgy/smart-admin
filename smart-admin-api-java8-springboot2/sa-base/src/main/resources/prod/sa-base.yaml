@@ -2,8 +2,8 @@ spring:
   # 数据库连接信息
   datasource:
     url: jdbc:mysql://127.0.0.1:3306/smart_admin_v3?autoReconnect=true&useServerPreparedStmts=false&rewriteBatchedStatements=true&characterEncoding=UTF-8&useSSL=false&allowMultiQueries=true&serverTimezone=Asia/Shanghai
-    username: root
-    password: SmartAdmin666
+    username: ${SMART_ADMIN_DB_USERNAME:root}
+    password: ${SMART_ADMIN_DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
     initial-size: 10
     min-idle: 10
@@ -13,8 +13,8 @@ spring:
     min-evictable-idle-time-millis: 300000
     filters: stat
     druid:
-      username: druid
-      password: 1024
+      username: ${SMART_ADMIN_DRUID_USERNAME:druid}
+      password: ${SMART_ADMIN_DRUID_PASSWORD}
       login:
         enabled: false
       method:
@@ -37,8 +37,8 @@ spring:
   mail:
     host: smtp.163.com
     port: 465
-    username: lab1024@163.com
-    password: LAB1024LAB
+    username: ${SMART_ADMIN_MAIL_USERNAME:}
+    password: ${SMART_ADMIN_MAIL_PASSWORD:}
     test-connection: false
     properties:
       mail:
@@ -113,18 +113,18 @@ file:
 # open api配置
 springdoc:
   swagger-ui:
-    enabled: true # 开关
+    enabled: false # 开关（生产环境关闭接口文档）
     doc-expansion: none  #关闭展开
     tags-sorter: alpha
     server-base-url:
   api-docs:
-    enabled: true # 开关
+    enabled: false # 开关（生产环境关闭接口文档）
 knife4j:
-  enable: true
+  enable: false
   basic:
-    enable: false
-    username: api # Basic认证用户名
-    password: 1024 # Basic认证密码
+    enable: true
+    username: ${SMART_ADMIN_KNIFE4J_USERNAME:api} # Basic认证用户名
+    password: ${SMART_ADMIN_KNIFE4J_PASSWORD} # Basic认证密码
 
 # RestTemplate 请求配置 毫秒
 http:
