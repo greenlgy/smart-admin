@@ -73,13 +73,8 @@ public class FileConfig implements WebMvcConfigurer {
         return S3Client.builder()
                 .region(Region.of(cloudRegion))
                 .endpointOverride(URI.create(cloudEndpoint))
-                .credentialsProvider(
-                        StaticCredentialsProvider.create(
-                                AwsBasicCredentials.create(cloudAccessKey, cloudSecretKey)))
-                .serviceConfiguration(S3Configuration.builder()
-                        .pathStyleAccessEnabled(false)
-                        .chunkedEncodingEnabled(false)
-                        .build())
+                .credentialsProvider(buildCredentialsProvider())
+                .serviceConfiguration(buildS3Configuration())
                 .build();
     }
 
@@ -93,13 +88,26 @@ public class FileConfig implements WebMvcConfigurer {
                 .builder()
                 .region(Region.of(cloudRegion))
                 .endpointOverride(URI.create(cloudEndpoint))
-                .credentialsProvider(
-                        StaticCredentialsProvider.create(
-                                AwsBasicCredentials.create(cloudAccessKey, cloudSecretKey)))
-                .serviceConfiguration(S3Configuration.builder()
-                        .pathStyleAccessEnabled(false)
-                        .chunkedEncodingEnabled(false)
-                        .build())
+                .credentialsProvider(buildCredentialsProvider())
+                .serviceConfiguration(buildS3Configuration())
+                .build();
+    }
+
+    /**
+     * 构建 s3 静态凭证
+     */
+    private StaticCredentialsProvider buildCredentialsProvider() {
+        return StaticCredentialsProvider.create(
+                AwsBasicCredentials.create(cloudAccessKey, cloudSecretKey));
+    }
+
+    /**
+     * 构建 s3 服务配置
+     */
+    private S3Configuration buildS3Configuration() {
+        return S3Configuration.builder()
+                .pathStyleAccessEnabled(false)
+                .chunkedEncodingEnabled(false)
                 .build();
     }
 
