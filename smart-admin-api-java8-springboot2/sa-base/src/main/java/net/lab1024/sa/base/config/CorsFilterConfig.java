@@ -31,9 +31,20 @@ public class CorsFilterConfig {
     public CorsFilter corsFilter () {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowCredentials(true);
-        // 设置访问源地址
-        config.addAllowedOriginPattern(accessControlAllowOrigin);
+        // 设置访问源地址（支持逗号分隔的多个来源）
+        boolean wildcardOrigin = false;
+        for (String origin : accessControlAllowOrigin.split(",")) {
+            String trimmedOrigin = origin.trim();
+            if (trimmedOrigin.isEmpty()) {
+                continue;
+            }
+            if ("*".equals(trimmedOrigin)) {
+                wildcardOrigin = true;
+            }
+            config.addAllowedOriginPattern(trimmedOrigin);
+        }
+        // 通配符来源与携带凭证不能同时开启，否则任意站点均可携带凭证发起跨域请求
+        config.setAllowCredentials(!wildcardOrigin);
         // 设置访问源请求头
         config.addAllowedHeader("*");
         // 设置访问源请求方法
