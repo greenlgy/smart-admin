@@ -2,7 +2,7 @@ package net.lab1024.sa.base.module.support.apiencrypt.service;
 
 import cn.hutool.crypto.symmetric.SM4;
 import lombok.extern.slf4j.Slf4j;
-import net.lab1024.sa.base.common.constant.StringConst;
+import net.lab1024.sa.base.common.exception.BusinessException;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.springframework.stereotype.Service;
 
@@ -47,8 +47,8 @@ public class ApiEncryptServiceSmImpl implements ApiEncryptService {
             return new String(Base64.getEncoder().encode(encryptHex.getBytes(CHARSET)), CHARSET);
 
         } catch (Exception e) {
-            log.error(e.getMessage(), e);
-            return StringConst.EMPTY;
+            log.error("接口数据SM4加密失败", e);
+            throw new BusinessException("接口数据加密失败", e);
         }
     }
 
@@ -65,8 +65,8 @@ public class ApiEncryptServiceSmImpl implements ApiEncryptService {
             return sm4.decryptStr(new String(base64Decode));
 
         } catch (Exception e) {
-            log.error(e.getMessage(), e);
-            return StringConst.EMPTY;
+            log.error("接口数据SM4解密失败", e);
+            throw new BusinessException("接口数据解密失败", e);
         }
     }
 
